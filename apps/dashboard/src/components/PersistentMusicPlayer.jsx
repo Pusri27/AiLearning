@@ -31,20 +31,24 @@ const PersistentMusicPlayer = () => {
   const audioRef = useRef(null);
   const isPlayingRef = useRef(isPlaying);
 
-  const isTeacherRoute = location.pathname.startsWith('/teacher');
+  const isHiddenRoute =
+    location.pathname.startsWith('/teacher') ||
+    location.pathname.startsWith('/login') ||
+    location.pathname.startsWith('/register');
 
   useEffect(() => {
-    if (isTeacherRoute && isPlaying) {
+    if (isHiddenRoute && isPlaying) {
       setIsPlaying(false);
     }
-  }, [isTeacherRoute, isPlaying, setIsPlaying]);
+  }, [isHiddenRoute, isPlaying, setIsPlaying]);
 
   useEffect(() => {
     isPlayingRef.current = isPlaying;
   }, [isPlaying]);
 
-  // 1. Load YouTube IFrame API
+  // 1. Load YouTube IFrame API (only when needed on active student routes)
   useEffect(() => {
+    if (isHiddenRoute) return;
     if (!window.YT) {
       const tag = document.createElement('script');
       tag.src = "https://www.youtube.com/iframe_api";
@@ -65,9 +69,9 @@ const PersistentMusicPlayer = () => {
     }
   }, [setPlaybackMode]);
 
-  // 2. Initialize or Update YouTube Player (only if in youtube mode)
+  // 2. Initialize or Update YouTube Player (only if in youtube mode and not on hidden/auth routes)
   useEffect(() => {
-    if (playbackMode === 'fallback') return;
+    if (isHiddenRoute || playbackMode === 'fallback') return;
 
     let timeoutId;
     let retries = 0;
@@ -139,7 +143,7 @@ const PersistentMusicPlayer = () => {
               }
             },
             onError: (event) => {
-              console.error("YouTube Player Error:", event.data);
+              console.warn("YouTube embed unavailable (code " + event.data + "), switching to fallback audio.");
               setPlaybackMode('fallback');
             }
           }
@@ -155,7 +159,7 @@ const PersistentMusicPlayer = () => {
       clearTimeout(timer);
       clearTimeout(timeoutId);
     };
-  }, [activeMood.youtubeId, playbackMode]);
+  }, [activeMood.youtubeId, playbackMode, isHiddenRoute]);
 
   // 3. Control Play/Pause across platforms
   useEffect(() => {
@@ -210,20 +214,19 @@ const PersistentMusicPlayer = () => {
     }
   }, [activeMood.youtubeId, playbackMode, isPlaying]);
 
-  if (isTeacherRoute) return null;
+  if (isHiddenRoute) return null;
 
   return (
     <div
       aria-hidden="true"
       style={{
         position: 'fixed',
-        bottom: '0',
-        right: '0',
-        width: '200px',
-        height: '200px',
-        opacity: 0.001,
+        top: '-9999px',
+        left: '-9999px',
+        width: '1px',
+        height: '1px',
+        opacity: 0,
         pointerEvents: 'none',
-        zIndex: -1,
         overflow: 'hidden'
       }}
     >
