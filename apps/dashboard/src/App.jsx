@@ -103,6 +103,7 @@ function AppContent() {
       <Routes>
         {/* ── Protected routes ── */}
         <Route path="/"                         element={P(<Dashboard />)} />
+        <Route path="/dashboard"                element={<Navigate to="/" replace />} />
         <Route path="/courses"                  element={P(<MyCourses />)} />
         <Route path="/courses/:id"              element={P(<CourseDetail />)} />
         <Route path="/courses/:courseId/learn/:lessonId" element={P(<CourseLesson />)} />

@@ -67,9 +67,9 @@ const Pricing = () => {
                 <div className="mb-6">
                   <span className="brutal-border bg-on-secondary-fixed-variant text-on-secondary px-3 py-1 rounded-full text-xs font-bold uppercase">Pro Learner</span>
                   <h2 className="text-headline-md mt-4">Pro</h2>
-                  <div className="flex items-baseline gap-1 mt-2 whitespace-nowrap">
-                    <span className="text-3xl lg:text-4xl font-extrabold whitespace-nowrap">Rp 99.000</span>
-                    <span className="text-on-surface-variant font-medium">/bulan</span>
+                  <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 mt-2">
+                    <span className="text-2xl xl:text-3xl font-extrabold whitespace-nowrap">Rp 99.000</span>
+                    <span className="text-sm text-on-surface-variant font-medium whitespace-nowrap">/bulan</span>
                   </div>
                 </div>
                 <p className="text-sm mb-8 text-on-surface-variant">Optimalkan belajarmu dengan fitur AI tanpa batas dan sertifikasi resmi.</p>

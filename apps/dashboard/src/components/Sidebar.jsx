@@ -97,13 +97,13 @@ const MobileBottomBar = ({ navItems, moreItems, isGuest, t, logout }) => {
 
       {/* ── More Overlay ───────────────────────────────────────────────────── */}
       {showMore && (
-        <div
-          className="md:hidden fixed inset-0 z-[200] bg-black/50 animate-fade-in flex items-end"
-          onClick={() => setShowMore(false)}
-        >
+        <div className="md:hidden fixed inset-0 z-[200] flex items-end">
           <div
-            className="w-full bg-surface rounded-t-3xl border-t-4 border-on-surface shadow-[0px_-6px_0px_0px_rgba(0,0,0,1)] animate-slide-up"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 bg-black/50 animate-fade-in"
+            onClick={() => setShowMore(false)}
+          />
+          <div
+            className="relative z-10 w-full bg-surface rounded-t-3xl border-t-4 border-on-surface shadow-[0px_-6px_0px_0px_rgba(0,0,0,1)] animate-slide-up pb-4"
           >
             {/* Handle bar */}
             <div className="flex justify-center pt-3 pb-1">
@@ -179,12 +179,15 @@ const MobileBottomBar = ({ navItems, moreItems, isGuest, t, logout }) => {
                     Upgrade Pro
                   </button>
                   <button
-                    onClick={async () => {
-                      setShowMore(false);
+                    type="button"
+                    onClick={async (e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
                       await logout();
+                      setShowMore(false);
                       navigate('/login', { replace: true });
                     }}
-                    className="flex-1 py-2.5 rounded-xl border-2 border-error/30 text-error font-black text-sm flex items-center justify-center gap-2 hover:bg-error/10 transition-all"
+                    className="flex-1 py-2.5 rounded-xl border-2 border-error/30 text-error font-black text-sm flex items-center justify-center gap-2 hover:bg-error/10 transition-all cursor-pointer"
                   >
                     <Icon name="logout" className="w-4 h-4 shrink-0" />
                     Keluar
