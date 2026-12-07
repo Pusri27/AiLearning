@@ -28,7 +28,15 @@ export const UserProfileProvider = ({ children }) => {
       if (error) {
         console.error('Error loading profile:', error);
         const errMsg = error.message?.toLowerCase() || '';
-        if (error.status === 401 || error.status === 403 || errMsg.includes('jwt') || errMsg.includes('invalid ticket') || errMsg.includes('invalid claim') || errMsg.includes('signature')) {
+        const isSchemaError = error.code === '42703' || errMsg.includes('does not exist');
+        const isAuthError =
+          !isSchemaError &&
+          (error.status === 401 ||
+            errMsg.includes('jwt expired') ||
+            errMsg.includes('invalid jwt') ||
+            errMsg.includes('invalid claim') ||
+            errMsg.includes('invalid signature'));
+        if (isAuthError) {
           console.warn('Stale auth token detected. Purging session...');
           await supabase.auth.signOut();
           return;

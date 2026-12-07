@@ -26,16 +26,16 @@ const Login = () => {
       setError(loginError.message);
     } else {
       // Fetch role from profiles
-      const { data: profile, error: profileError } = await supabase
+      const { data: profile } = await supabase
         .from('profiles')
         .select('role')
         .eq('id', data.user.id)
-        .single();
+        .maybeSingle();
 
       if (profile?.role === 'teacher') {
-        navigate('/teacher/dashboard');
+        navigate('/teacher/dashboard', { replace: true });
       } else {
-        navigate('/');
+        navigate('/', { replace: true });
       }
     }
     setLoading(false);
