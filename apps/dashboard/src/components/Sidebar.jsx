@@ -179,7 +179,11 @@ const MobileBottomBar = ({ navItems, moreItems, isGuest, t, logout }) => {
                     Upgrade Pro
                   </button>
                   <button
-                    onClick={() => { logout(); setShowMore(false); }}
+                    onClick={async () => {
+                      setShowMore(false);
+                      await logout();
+                      navigate('/login', { replace: true });
+                    }}
                     className="flex-1 py-2.5 rounded-xl border-2 border-error/30 text-error font-black text-sm flex items-center justify-center gap-2 hover:bg-error/10 transition-all"
                   >
                     <Icon name="logout" className="w-4 h-4 shrink-0" />

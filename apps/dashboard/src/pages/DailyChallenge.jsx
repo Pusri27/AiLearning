@@ -384,7 +384,7 @@ Generate 10 high-quality quiz questions in Indonesian language based on the stud
             <div className="space-y-2">
               <h2 className="font-headline-xl text-2xl font-black text-on-primary-container">Belum Ada Materi Pelajaran</h2>
               <p className="font-bold text-on-primary-container/70 leading-relaxed text-sm">
-                Daily Quiz dirancang khusus untuk menguji materi yang **sudah kamu pelajari**. Yuk, selesaikan minimal 1 materi atau pelajaran di katalog kursus terlebih dahulu agar Harin AI dapat meramu kuis khusus untukmu!
+                Daily Quiz dirancang khusus untuk menguji materi yang <strong>sudah kamu pelajari</strong>. Yuk, selesaikan minimal 1 materi atau pelajaran di katalog kursus terlebih dahulu agar Harin AI dapat meramu kuis khusus untukmu!
               </p>
             </div>
             <button

@@ -106,7 +106,7 @@ export const UserProfileProvider = ({ children }) => {
     });
   };
 
-  const logout = () => {
+  const logout = async () => {
     localStorage.removeItem('harin_guest_session');
     setProfile({
       id: '',
@@ -120,7 +120,11 @@ export const UserProfileProvider = ({ children }) => {
       isGuest: false,
       language: localStorage.getItem('harin_content_language') || 'id',
     });
-    supabase.auth.signOut();
+    try {
+      await supabase.auth.signOut();
+    } catch (err) {
+      console.warn('Error during signOut:', err);
+    }
   };
 
   useEffect(() => {

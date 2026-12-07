@@ -217,7 +217,7 @@ const SignUp = () => {
         </main>
 
         <footer className="p-8 text-center text-xs opacity-50 font-medium">
-          © 2024 Harin Learning. Seluruh hak cipta dilindungi undang-undang.
+          © 2026 Harin Learning. Seluruh hak cipta dilindungi undang-undang.
         </footer>
 
       </div>

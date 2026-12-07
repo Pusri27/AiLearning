@@ -420,7 +420,7 @@ const BlogFeed = () => {
             <div className="flex flex-col md:flex-row justify-between items-center gap-6">
               <div>
                 <h2 className="font-headline-md text-primary font-black">Harin Learning</h2>
-                <p className="font-body-md text-on-surface-variant text-sm mt-1">© 2024 Harin Learning. Semua Hak Dilindungi.</p>
+                <p className="font-body-md text-on-surface-variant text-sm mt-1">© 2026 Harin Learning. Semua Hak Dilindungi.</p>
               </div>
               <div className="flex gap-3">
                 <button className="w-10 h-10 border-2 border-on-surface bg-white rounded-lg flex items-center justify-center hover:bg-primary-container cursor-pointer transition-colors shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">

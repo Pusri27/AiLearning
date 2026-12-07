@@ -359,7 +359,7 @@ function AIStudyPlanner() {
   const completed = tasks.filter(t => t.done).length;
 
   return (
-    <div className="bg-tertiary-fixed border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-6 flex flex-col gap-5 h-full">
+    <div className="bg-tertiary-fixed border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-6 flex flex-col gap-5 h-full min-w-0 overflow-hidden">
       <div className="flex justify-between items-center">
         <div>
           <h3 className="font-headline-md text-on-tertiary-fixed">AI Study Planner</h3>
@@ -374,9 +374,9 @@ function AIStudyPlanner() {
       {/* AI Generate Input */}
       <div className="flex flex-col gap-2 p-3 bg-black/10 rounded-lg border border-on-surface/20">
         <p className="text-xs font-black text-on-tertiary-fixed opacity-70 uppercase tracking-wider flex items-center gap-1"><SparklesIcon className="w-3 h-3" /> Generate dengan AI</p>
-        <div className="flex gap-2">
+        <div className="flex gap-2 min-w-0">
           <input
-            className="flex-1 rounded-lg h-9 border-2 border-on-surface bg-white/80 px-3 text-sm font-body-md focus:outline-none focus:ring-0 placeholder:opacity-50"
+            className="flex-1 min-w-0 rounded-lg h-9 border-2 border-on-surface bg-white/80 px-3 text-sm font-body-md focus:outline-none focus:ring-0 placeholder:opacity-50"
             placeholder="Tujuan belajar hari ini..."
             value={goal}
             onChange={e => setGoal(e.target.value)}
@@ -385,7 +385,7 @@ function AIStudyPlanner() {
           <button
             onClick={generatePlan}
             disabled={aiLoading}
-            className="px-3 h-9 bg-on-surface text-white rounded-lg border-2 border-on-surface text-xs font-black shadow-[2px_2px_0px_0px_rgba(0,0,0,0.4)] hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all disabled:opacity-50"
+            className="shrink-0 px-3 h-9 bg-on-surface text-white rounded-lg border-2 border-on-surface text-xs font-black shadow-[2px_2px_0px_0px_rgba(0,0,0,0.4)] hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all disabled:opacity-50"
           >
             {aiLoading ? '...' : 'Buat'}
           </button>
@@ -420,15 +420,15 @@ function AIStudyPlanner() {
       )}
 
       {/* Add Task Manually */}
-      <div className="flex gap-2">
+      <div className="flex gap-2 min-w-0">
         <input
-          className="flex-1 rounded-lg h-10 border-2 border-on-surface bg-white/70 px-3 font-body-md text-sm focus:outline-none focus:ring-0 placeholder:opacity-50"
+          className="flex-1 min-w-0 rounded-lg h-10 border-2 border-on-surface bg-white/70 px-3 font-body-md text-sm focus:outline-none focus:ring-0 placeholder:opacity-50"
           placeholder="Tambah tugas manual..."
           value={input}
           onChange={e => setInput(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && addTask()}
         />
-        <button onClick={addTask} className="h-10 px-4 bg-on-surface text-surface rounded-lg border-2 border-on-surface font-label-bold text-sm shadow-[2px_2px_0px_0px_rgba(0,0,0,0.3)] hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all">
+        <button onClick={addTask} className="shrink-0 h-10 px-4 bg-on-surface text-surface rounded-lg border-2 border-on-surface font-label-bold text-sm shadow-[2px_2px_0px_0px_rgba(0,0,0,0.3)] hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all">
           <Icon name="add" className="w-5 h-5" />
         </button>
       </div>
@@ -494,7 +494,7 @@ const StudySpace = () => {
 
             {/* ── YouTube Music Player Card ─────────────────────── */}
             <div
-              className="border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden flex flex-col transition-all duration-300"
+              className="border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden flex flex-col min-w-0 transition-all duration-300"
               style={{ backgroundColor: activeMood.accent + '18' }}
             >
               {/* Header bar */}
@@ -554,13 +554,13 @@ const StudySpace = () => {
                 <p className="text-xs text-on-surface-variant font-bold leading-relaxed">{activeMood.desc}</p>
                 
                 {/* Custom Link Input */}
-                <div className="flex gap-2">
+                <div className="flex gap-2 min-w-0">
                   <input 
                     type="text" 
                     placeholder="Paste YouTube link here..."
                     value={customUrl}
                     onChange={(e) => setCustomUrl(e.target.value)}
-                    className="flex-1 bg-white/50 border-2 border-on-surface/20 rounded-lg px-3 py-1.5 text-[11px] font-bold focus:bg-white focus:border-on-surface outline-none transition-all"
+                    className="flex-1 min-w-0 bg-white/50 border-2 border-on-surface/20 rounded-lg px-3 py-1.5 text-[11px] font-bold focus:bg-white focus:border-on-surface outline-none transition-all"
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') {
                         playCustom(customUrl);
@@ -573,7 +573,7 @@ const StudySpace = () => {
                       playCustom(customUrl);
                       setCustomUrl('');
                     }}
-                    className="px-3 bg-on-surface text-white rounded-lg border-2 border-on-surface text-[10px] font-black shadow-[2px_2px_0px_0px_rgba(0,0,0,0.4)] hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all"
+                    className="shrink-0 px-3 bg-on-surface text-white rounded-lg border-2 border-on-surface text-[10px] font-black shadow-[2px_2px_0px_0px_rgba(0,0,0,0.4)] hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all"
                   >
                     Play
                   </button>
@@ -605,7 +605,7 @@ const StudySpace = () => {
             </div>
 
             {/* AI Study Planner */}
-            <div className="relative group">
+            <div className="relative group min-w-0">
               <AIStudyPlanner />
               {isGuest && (
                 <div className="absolute inset-0 bg-white/20 backdrop-blur-[2px] z-10 flex items-center justify-center p-4">
@@ -629,7 +629,7 @@ const StudySpace = () => {
             </div>
 
             {/* Pomodoro + Daily Quiz */}
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-6 min-w-0">
               <PomodoroTimer />
               <div className="relative group">
                 <div className="bg-primary-container border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-6 flex flex-col gap-4">

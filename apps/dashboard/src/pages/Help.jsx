@@ -147,7 +147,7 @@ const Help = () => {
           </div>
         </div>
         <div className="mt-12 pt-8 border-t-2 border-on-surface/10 text-center text-sm font-label-bold text-on-surface-variant">
-          © 2024 Harin Learning. Crafted with Soft Brutalism.
+          © 2026 Harin Learning. Crafted with Soft Brutalism.
         </div>
       </footer>
       </div>

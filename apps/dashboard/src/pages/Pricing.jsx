@@ -3,6 +3,7 @@ import { useNavigate, NavLink } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import ProfileDropdown from '../components/ProfileDropdown';
 import Icon from '../components/Icon';
+import { showToast } from '../lib/toast';
 
 const Pricing = () => {
   const navigate = useNavigate();
@@ -49,7 +50,13 @@ const Pricing = () => {
                     <span className="text-sm">Dukungan Komunitas</span>
                   </li>
                 </ul>
-                <button className="w-full brutal-border brutal-shadow-sm bg-surface-container hover:bg-surface-container-high py-3 rounded-lg font-bold transition-all">Mulai Gratis</button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/')}
+                  className="w-full brutal-border brutal-shadow-sm bg-surface-container hover:bg-surface-container-high py-3 rounded-lg font-bold transition-all"
+                >
+                  Mulai Gratis
+                </button>
               </div>
 
               {/* Pro Plan (Highligted) */}
@@ -60,8 +67,8 @@ const Pricing = () => {
                 <div className="mb-6">
                   <span className="brutal-border bg-on-secondary-fixed-variant text-on-secondary px-3 py-1 rounded-full text-xs font-bold uppercase">Pro Learner</span>
                   <h2 className="text-headline-md mt-4">Pro</h2>
-                  <div className="flex items-baseline gap-1 mt-2">
-                    <span className="text-4xl font-extrabold">Rp 99.000</span>
+                  <div className="flex items-baseline gap-1 mt-2 whitespace-nowrap">
+                    <span className="text-3xl lg:text-4xl font-extrabold whitespace-nowrap">Rp 99.000</span>
                     <span className="text-on-surface-variant font-medium">/bulan</span>
                   </div>
                 </div>
@@ -84,7 +91,16 @@ const Pricing = () => {
                     <span className="text-sm">Personalized Study Path AI</span>
                   </li>
                 </ul>
-                <button className="w-full brutal-border brutal-shadow-sm bg-primary-container hover:bg-primary hover:text-on-primary py-4 rounded-lg font-extrabold text-lg transition-all">Upgrade ke Pro</button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    showToast('Paket Pro dapat diaktifkan melalui pengaturan akun Anda.', 'success');
+                    navigate('/settings');
+                  }}
+                  className="w-full brutal-border brutal-shadow-sm bg-primary-container hover:bg-primary hover:text-on-primary py-4 rounded-lg font-extrabold text-lg transition-all"
+                >
+                  Upgrade ke Pro
+                </button>
               </div>
 
               {/* Institution Plan */}
@@ -115,7 +131,13 @@ const Pricing = () => {
                     <span className="text-sm">Integrasi LMS (Canvas/Moodle)</span>
                   </li>
                 </ul>
-                <button className="w-full brutal-border brutal-shadow-sm bg-surface-container-lowest hover:bg-tertiary hover:text-on-tertiary py-3 rounded-lg font-bold transition-all">Hubungi Sales</button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/help')}
+                  className="w-full brutal-border brutal-shadow-sm bg-surface-container-lowest hover:bg-tertiary hover:text-on-tertiary py-3 rounded-lg font-bold transition-all"
+                >
+                  Hubungi Sales
+                </button>
               </div>
             </div>
           </section>
@@ -247,7 +269,7 @@ const Pricing = () => {
             </div>
           </div>
           <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-8 border-t border-on-surface/10 text-center">
-            <p className="text-xs font-bold text-on-surface-variant">© 2024 Harin Learning. Dibuat dengan semangat untuk Pendidikan Indonesia.</p>
+            <p className="text-xs font-bold text-on-surface-variant">© 2026 Harin Learning. Dibuat dengan semangat untuk Pendidikan Indonesia.</p>
           </div>
         </footer>
       </div>
