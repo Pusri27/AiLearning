@@ -1,3 +1,4 @@
+// Server-side OpenRouter free-only proxy (v2)
 const FREE_MODELS = [
   'openrouter/free',
   'nvidia/nemotron-3.5-lightning:free',
