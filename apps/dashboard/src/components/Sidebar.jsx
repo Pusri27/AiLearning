@@ -172,8 +172,14 @@ const MobileBottomBar = ({ navItems, moreItems, isGuest, t, logout }) => {
               ) : (
                 <div className="flex gap-3">
                   <button
-                    onClick={() => handleNav('/pricing')}
-                    className="flex-1 bg-secondary text-on-secondary border-2 border-on-surface shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] rounded-xl py-2.5 font-black text-sm flex items-center justify-center gap-2"
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setShowMore(false);
+                      navigate('/pricing');
+                    }}
+                    className="flex-1 bg-secondary text-on-secondary border-2 border-on-surface shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] rounded-xl py-2.5 font-black text-sm flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Icon name="bolt" className="w-4 h-4 shrink-0" />
                     Upgrade Pro

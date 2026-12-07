@@ -82,7 +82,7 @@ const Help = () => {
             <h3 className="font-headline-lg mb-4">Pertanyaan Umum (FAQ)</h3>
             <p className="text-on-surface-variant mb-8">Tidak menemukan apa yang Anda cari? Berikut adalah jawaban dari pertanyaan yang paling sering diajukan oleh komunitas Harin.</p>
             <div className="brutal-border rounded-xl p-1 overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <img alt="Students collaborating" className="w-full h-48 object-cover rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPor1sfwqm-2XqxeqvEReTKDnl-bUDqREhxRrZ4L-yuWom_s4T-uL_VrRZ8Nb5yw0MjEgBws20LVow7dpk7fzYTr_08fCDDdXO5lg-UEIsjLvE5fOUcmOi8yL3ieP6Xa_LOVr6G7eoF4S_Dp9mSrSymj8Rlc-BuywOxIGaJ8_vISwNfdyk-CyKefzOfRh9TRIBsxndM-Ll7ALwxkf2DniZTKHuMKwLeuWK-kObHgVBerq8APBskuezoaLnz5-Pb1iveALLj2LjuWI"/>
+              <img alt="Students collaborating" className="w-full h-48 object-cover rounded-lg" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"/>
             </div>
           </div>
           <div className="lg:col-span-8 flex flex-col gap-4">
@@ -134,9 +134,9 @@ const Help = () => {
           </div>
           <div className="flex flex-col gap-2">
             <h5 className="font-label-bold mb-2">Tautan Cepat</h5>
-            <a className="text-on-surface-variant hover:text-primary transition-colors" href="#">Tentang Kami</a>
-            <a className="text-on-surface-variant hover:text-primary transition-colors" href="#">Menjadi Instruktur</a>
-            <a className="text-on-surface-variant hover:text-primary transition-colors" href="#">Program Afiliasi</a>
+            <button type="button" onClick={() => navigate('/catalog')} className="text-left text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Katalog Kursus</button>
+            <button type="button" onClick={() => navigate('/pricing')} className="text-left text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Paket &amp; Harga</button>
+            <button type="button" onClick={() => navigate('/blog')} className="text-left text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Feed Blog</button>
           </div>
           <div className="flex flex-col gap-4">
             <h5 className="font-label-bold mb-2">Dapatkan Update</h5>

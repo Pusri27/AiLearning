@@ -6,16 +6,37 @@ import { useUserProfile } from '../context/UserProfileContext';
 
 const Login = () => {
   const navigate = useNavigate();
+  const { loginAsGuest } = useUserProfile();
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
+  const [resetMessage, setResetMessage] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
+
+  const handleForgotPassword = async () => {
+    setError(null);
+    setResetMessage(null);
+    const trimmed = email.trim();
+    if (!trimmed || !trimmed.includes('@')) {
+      setError('Masukkan alamat email Anda di kolom email terlebih dahulu untuk menerima tautan reset kata sandi.');
+      return;
+    }
+    const { error: resetErr } = await supabase.auth.resetPasswordForEmail(trimmed, {
+      redirectTo: `${window.location.origin}/login`,
+    });
+    if (resetErr) {
+      setError('Gagal mengirim email reset: ' + resetErr.message);
+    } else {
+      setResetMessage('Tautan reset kata sandi telah dikirim ke email Anda (jika terdaftar).');
+    }
+  };
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
+    setResetMessage(null);
 
     const { data, error: loginError } = await supabase.auth.signInWithPassword({
       email,
@@ -23,7 +44,11 @@ const Login = () => {
     });
 
     if (loginError) {
-      setError(loginError.message);
+      setError(
+        loginError.message?.toLowerCase().includes('invalid login credentials')
+          ? 'Email atau kata sandi salah. Silakan periksa kembali.'
+          : loginError.message
+      );
     } else {
       // Fetch role from profiles
       const { data: profile } = await supabase
@@ -59,7 +84,7 @@ const Login = () => {
             </p>
           </div>
           <div className="relative w-full h-[400px] mt-12 z-10">
-            <img alt="Students Learning" className="w-full h-full object-cover rounded-[24px] border-2 border-on-surface shadow-[6px_6px_0px_0px_rgba(28,27,27,1)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALfyDe67EepdVQGZqJoBdeQl4Ny7KTE33U9nxDLL4cksNLtSoaRx16HL_neow4uwqQNPep95Ckp8o5NRWqFHwpX9DJf06xnxY9GWGTVcaZ1nVlZP9k1eSpGHspRwmEpoBfItdDh5YXPSQtzPNzixnWoZYv72Hj0z95Gww-RA1KJp5RA9Us5fFC1DfAlIfK6OFWF56BFwVyQNs_aReq-asjssOshjMArf1dtJWiY9dh-GwWdGXrnltOcrXEDjyMWBbjLPhLcyzAqNI"/>
+            <img alt="Pelajar Harin Learning sedang belajar bersama" className="w-full h-full object-cover rounded-[24px] border-2 border-on-surface shadow-[6px_6px_0px_0px_rgba(28,27,27,1)]" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"/>
             <div className="absolute -top-6 -right-6 bg-secondary-container p-4 rounded-xl border-2 border-on-surface shadow-[4px_4px_0px_0px_rgba(28,27,27,1)]">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6 text-on-secondary-container">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a6.623 6.623 0 01-3 0M5.25 12.75a6.75 6.75 0 1113.5 0c0 1.579-.544 3.03-1.458 4.178-.363.457-.611 1.012-.611 1.572v.223h-6.75V18.5c0-.56-.248-1.115-.611-1.572A6.736 6.736 0 015.25 12.75z" />
@@ -92,6 +117,11 @@ const Login = () => {
                 {error}
               </div>
             )}
+            {resetMessage && (
+              <div className="bg-emerald-50 text-emerald-800 p-4 rounded-xl border-2 border-emerald-600 mb-6 text-sm font-bold">
+                {resetMessage}
+              </div>
+            )}
 
             <form className="space-y-6" onSubmit={handleLogin}>
               <div className="space-y-2">
@@ -111,7 +141,7 @@ const Login = () => {
               <div className="space-y-2">
                 <div className="flex justify-between items-center">
                   <label className="font-label-md text-label-md text-on-surface" htmlFor="password">Kata Sandi</label>
-                  <a className="text-label-sm font-label-sm text-primary hover:underline" href="#">Lupa Kata Sandi?</a>
+                  <button type="button" onClick={handleForgotPassword} className="text-label-sm font-label-sm text-primary hover:underline cursor-pointer">Lupa Kata Sandi?</button>
                 </div>
                 <div className="relative group">
                   <input 
@@ -149,21 +179,16 @@ const Login = () => {
                 {loading ? 'Masuk...' : 'Masuk'}
               </button>
             </form>
-            <div className="my-8 flex items-center gap-4">
-              <hr className="flex-1 border-outline-variant"/>
-              <span className="text-label-sm text-on-surface-variant font-label-sm">Atau masuk dengan</span>
-              <hr className="flex-1 border-outline-variant"/>
-            </div>
-            <div className="grid grid-cols-2 gap-4 mb-8">
-              <button type="button" className="flex items-center justify-center gap-3 py-3 bg-surface-container-lowest rounded-xl border-2 border-on-surface hover:bg-surface-container transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:translate-y-1 active:shadow-none">
-                <img alt="Google" className="w-5 h-5" src="https://www.gstatic.com/images/branding/googleg/1x/googleg_standard_color_128dp.png"/>
-                <span className="font-label-md text-label-md text-on-surface">Google</span>
-              </button>
-              <button type="button" className="flex items-center justify-center gap-3 py-3 bg-surface-container-lowest rounded-xl border-2 border-on-surface hover:bg-surface-container transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:translate-y-1 active:shadow-none">
-                <svg viewBox="0 0 384 512" className="w-5 h-5 fill-current" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
-                </svg>
-                <span className="font-label-md text-label-md text-on-surface">Apple</span>
+            <div className="mt-5 mb-6">
+              <button
+                type="button"
+                onClick={() => {
+                  loginAsGuest();
+                  navigate('/', { replace: true });
+                }}
+                className="w-full py-3 bg-surface-container-lowest text-on-surface font-bold text-sm rounded-xl border-2 border-on-surface hover:bg-surface-container transition-all shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] cursor-pointer"
+              >
+                Lanjutkan sebagai Tamu
               </button>
             </div>
             <div className="space-y-4 text-center">

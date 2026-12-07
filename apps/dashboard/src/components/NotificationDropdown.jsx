@@ -191,56 +191,12 @@ const NotificationDropdown = () => {
           </div>
 
           <div className="p-3 border-t-2 border-on-surface bg-surface-container-low text-center flex justify-between items-center px-4">
-            <button className="py-1 text-[10px] font-black uppercase text-primary hover:underline">
-              Lihat Semua Notifikasi
-            </button>
-            <button 
-              onClick={() => {
-                console.log("🧪 [Test Notif] Button clicked!");
-                console.log("🧪 [Test Notif] 'Notification' in window:", 'Notification' in window);
-                if ('Notification' in window) {
-                  console.log("🧪 [Test Notif] Current permission state:", Notification.permission);
-                  if (Notification.permission === 'granted') {
-                    console.log("🧪 [Test Notif] Creating Notification object...");
-                    try {
-                      const n = new Notification("Uji Coba Notifikasi 🧪", {
-                        body: "Ini adalah notifikasi uji coba instan dari Harin Learning!",
-                        icon: "/favicon.svg"
-                      });
-                      console.log("🧪 [Test Notif] Created successfully:", n);
-                      showToast("Uji Coba Notifikasi Terkirim! 🧪", "success");
-                      alert("Notifikasi uji coba dikirim! Jika tidak muncul di pojok layar, silakan periksa:\n1. Focus Mode / Jangan Ganggu (Do Not Disturb) di macOS Anda.\n2. Pengaturan Notifikasi Chrome di System Settings macOS Anda.");
-                    } catch (e) {
-                      console.error("🧪 [Test Notif] Error creating Notification:", e);
-                      alert("Gagal membuat objek Notifikasi: " + e.message);
-                    }
-                  } else {
-                    console.log("🧪 [Test Notif] Requesting permission...");
-                    Notification.requestPermission().then(perm => {
-                      console.log("🧪 [Test Notif] Permission request result:", perm);
-                      if (perm === 'granted') {
-                        try {
-                          new Notification("Uji Coba Notifikasi 🧪", {
-                            body: "Izin berhasil diberikan! Ini notifikasi uji cobamu.",
-                            icon: "/favicon.svg"
-                          });
-                          showToast("Izin Diberikan & Kuis Terkirim! 🧪", "success");
-                          alert("Izin berhasil diberikan dan notifikasi uji coba dikirim!");
-                        } catch (e) {
-                          alert("Izin diberikan, tapi gagal mengirim notifikasi: " + e.message);
-                        }
-                      } else {
-                        alert("Izin notifikasi ditolak oleh browser (Status: " + perm + ").\n\nUntuk mengaktifkannya:\n1. Klik ikon gembok di sebelah kiri URL bar browser Anda.\n2. Ubah opsi 'Notification' menjadi 'Allow'.");
-                      }
-                    });
-                  }
-                } else {
-                  alert("Browser ini tidak mendukung Notification API.");
-                }
-              }}
-              className="py-1 text-[10px] font-black uppercase text-secondary hover:underline cursor-pointer"
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="py-1 text-[10px] font-black uppercase text-primary hover:underline cursor-pointer"
             >
-              Test Notifikasi 🧪
+              Tutup Notifikasi
             </button>
           </div>
         </div>

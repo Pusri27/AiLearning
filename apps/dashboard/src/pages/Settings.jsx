@@ -468,7 +468,7 @@ const Settings = () => {
                     <div>
                       <h4 className="font-headline-md text-headline-md">{fullName || 'Nama Kamu'}</h4>
                       <p className="font-body-md text-body-md text-on-surface-variant">
-                        {profile.role === 'teacher' ? 'Pengajar' : 'Premium Learner'}
+                        {profile.role === 'teacher' ? 'Pengajar' : 'Student Plan'}
                       </p>
                       <p className="text-xs text-on-surface-variant mt-1">{email}</p>
                     </div>

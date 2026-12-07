@@ -354,7 +354,7 @@ const TeacherAnalytics = () => {
                   <div className="w-4 h-4 rounded-full bg-surface-variant border border-on-surface"></div>
                   <span className="font-bold text-sm">In Progress</span>
                 </div>
-                <span className="font-black">{100 - stats.completion}%</span>
+                <span className="font-black">{stats.students > 0 ? 100 - stats.completion : 0}%</span>
               </div>
             </div>
           </div>

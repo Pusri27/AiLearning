@@ -564,11 +564,37 @@ const CourseDetail = () => {
                 ) : (
                   <>
                     <button 
-                      onClick={() => isGuest ? setShowGuestPrompt(true) : navigate('/checkout', { state: { courseId: course.id } })}
-                      className="px-8 py-4 bg-tertiary text-on-tertiary rounded-lg border-2 border-on-background font-headline-md shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all active:scale-95 flex-1"
+                      type="button"
+                      onClick={async () => {
+                        if (isGuest) {
+                          setShowGuestPrompt(true);
+                          return;
+                        }
+                        if (Number(course.price || 0) === 0) {
+                          const { data: { session } } = await supabase.auth.getSession();
+                          if (!session?.user) {
+                            navigate('/login');
+                            return;
+                          }
+                          const { error: enrollErr } = await supabase
+                            .from('enrollments')
+                            .insert({ user_id: session.user.id, course_id: course.id, progress: 0 });
+                          if (enrollErr && !String(enrollErr.message || '').toLowerCase().includes('duplicate')) {
+                            showToast('Gagal mendaftar kursus: ' + enrollErr.message, 'error');
+                            return;
+                          }
+                          setIsEnrolled(true);
+                          showToast('Berhasil terdaftar! Selamat belajar.', 'success');
+                          navigate(`/courses/${course.id}/learn`);
+                          return;
+                        }
+                        navigate('/checkout', { state: { courseId: course.id } });
+                      }}
+                      className="px-8 py-4 bg-tertiary text-on-tertiary rounded-lg border-2 border-on-background font-headline-md shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all active:scale-95 flex-1 cursor-pointer"
                     >
-                      Beli Sekarang
+                      {Number(course.price || 0) === 0 ? 'Daftar Gratis' : 'Beli Sekarang'}
                     </button>
+                    {Number(course.price || 0) > 0 && (
                     <button 
                       onClick={handleAddToCart}
                       className="px-8 py-4 bg-primary-container text-on-primary-container rounded-lg border-2 border-on-background font-headline-md shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all active:scale-95 flex-1 flex items-center justify-center gap-2"
@@ -576,6 +602,7 @@ const CourseDetail = () => {
                       <Icon name="shopping_cart" className="w-6 h-6" />
                       Tambah ke Keranjang
                     </button>
+                    )}
                   </>
                 )}
               </div>

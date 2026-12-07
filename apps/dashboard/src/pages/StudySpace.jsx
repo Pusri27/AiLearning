@@ -411,7 +411,15 @@ function AIStudyPlanner() {
               <input type="checkbox" checked={t.done} onChange={() => toggleTask(t.id)} className="w-5 h-5 rounded border-2 border-on-surface text-tertiary focus:ring-0 cursor-pointer shrink-0" />
               <span className={`font-label-bold text-on-surface flex-1 text-sm ${t.done ? 'line-through opacity-50' : ''}`}>{t.text}</span>
               {t.duration && <span className="text-xs font-black text-on-surface-variant shrink-0">{t.duration}</span>}
-              <button onClick={() => removeTask(t.id)} className="opacity-0 group-hover:opacity-100 transition-opacity ml-1">
+              <button
+                type="button"
+                aria-label="Hapus tugas"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  removeTask(t.id);
+                }}
+                className="opacity-70 hover:opacity-100 transition-opacity ml-1 p-1 rounded cursor-pointer shrink-0"
+              >
                 <Icon name="close" className="w-4 h-4 text-on-surface-variant hover:text-error" />
               </button>
             </li>

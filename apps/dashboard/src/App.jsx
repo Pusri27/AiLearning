@@ -38,6 +38,29 @@ import { useUserProfile } from './context/UserProfileContext';
 
 const AIAssistantWrapper = ({ session, isGuest, profile }) => {
   const location = useLocation();
+  useEffect(() => {
+    const path = location.pathname;
+    if (path.startsWith('/teacher')) {
+      document.title = 'Instructor Suite — Harin Learning';
+    } else if (path === '/login') {
+      document.title = 'Masuk — Harin Learning';
+    } else if (path === '/signup') {
+      document.title = 'Daftar — Harin Learning';
+    } else if (path.startsWith('/catalog') || path.startsWith('/courses')) {
+      document.title = 'Kursus — Harin Learning';
+    } else if (path.startsWith('/study')) {
+      document.title = 'Study Space — Harin Learning';
+    } else if (path.startsWith('/pricing')) {
+      document.title = 'Harga & Paket — Harin Learning';
+    } else if (path.startsWith('/settings')) {
+      document.title = 'Pengaturan — Harin Learning';
+    } else if (path.startsWith('/help')) {
+      document.title = 'Bantuan — Harin Learning';
+    } else {
+      document.title = 'Dashboard Siswa — Harin Learning';
+    }
+  }, [location.pathname]);
+
   const isAuthPage = location.pathname === '/login' || location.pathname === '/signup';
   const isCommunityPage = location.pathname === '/community';
 
@@ -89,6 +112,29 @@ function AppContent() {
     return () => subscription.unsubscribe();
   }, []);
 
+  useEffect(() => {
+    const path = location.pathname;
+    if (path.startsWith('/teacher')) {
+      document.title = 'Instructor Suite — Harin Learning';
+    } else if (path === '/login') {
+      document.title = 'Masuk — Harin Learning';
+    } else if (path === '/signup') {
+      document.title = 'Daftar — Harin Learning';
+    } else if (path.startsWith('/catalog') || path.startsWith('/courses')) {
+      document.title = 'Kursus — Harin Learning';
+    } else if (path.startsWith('/study')) {
+      document.title = 'Study Space — Harin Learning';
+    } else if (path.startsWith('/pricing')) {
+      document.title = 'Harga & Paket — Harin Learning';
+    } else if (path.startsWith('/settings')) {
+      document.title = 'Pengaturan — Harin Learning';
+    } else if (path.startsWith('/help')) {
+      document.title = 'Bantuan — Harin Learning';
+    } else {
+      document.title = 'Dashboard Siswa — Harin Learning';
+    }
+  }, [location.pathname]);
+
   const isAuthPage = location.pathname === '/login' || location.pathname === '/signup';
 
   // Shorthand: wrap a page in ProtectedRoute
@@ -125,6 +171,7 @@ function AppContent() {
         <Route path="/teacher/activity"         element={P(<TeacherActivity />)} />
         <Route path="/teacher/settings"         element={P(<TeacherSettings />)} />
         <Route path="/teacher/courses/create"   element={P(<TeacherCreateCourse />)} />
+        <Route path="/teacher/create-course"    element={<Navigate to="/teacher/courses/create" replace />} />
         <Route path="/teacher/courses/edit/:id"    element={P(<TeacherCreateCourse />)} />
         <Route path="/teacher/courses/preview/:id" element={P(<TeacherCoursePreview />)} />
         <Route path="/teacher/courses/description-editor" element={P(<TeacherDescriptionEditor />)} />
@@ -137,6 +184,8 @@ function AppContent() {
         <Route path="/help"     element={<Help />} />
         <Route path="/login"    element={<Login />} />
         <Route path="/signup"   element={<SignUp />} />
+        <Route path="/guest"    element={<Navigate to="/login" replace />} />
+        <Route path="*"         element={<Navigate to="/" replace />} />
       </Routes>
 
       <AIAssistantWrapper session={session} isGuest={isGuest} profile={profile} />
