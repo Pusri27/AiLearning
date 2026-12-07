@@ -288,13 +288,10 @@ function AIStudyPlanner() {
     setAILoading(true);
     setAIError('');
     try {
-      const apiKey = import.meta.env.VITE_OPENROUTER_API_KEY;
-      const model  = import.meta.env.VITE_AI_MODEL || 'nvidia/nemotron-3-super-120b-a12b:free';
-      const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      const res = await fetch('/api/ai', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model,
           messages: [{
             role: 'system',
             content: 'You are a study planner assistant. You MUST respond with ONLY a valid JSON array, no markdown, no explanation, no code fences. Example: [{"text":"task name","duration":"30 min"}]'
@@ -305,6 +302,7 @@ function AIStudyPlanner() {
           max_tokens: 400,
         }),
       });
+      if (!res.ok) throw new Error(`AI proxy error: ${res.status}`);
       const data = await res.json();
       let raw = data.choices?.[0]?.message?.content || '';
       console.log('[AI Study Planner] raw response:', raw);

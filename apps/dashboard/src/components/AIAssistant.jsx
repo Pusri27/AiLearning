@@ -159,22 +159,21 @@ const AIAssistant = ({ userRole = 'student', userName = 'User' }) => {
     setLoading(true);
 
     try {
-      const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      const response = await fetch("/api/ai", {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${import.meta.env.VITE_OPENROUTER_API_KEY}`,
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          "model": import.meta.env.VITE_AI_MODEL || "nvidia/nemotron-3-super-120b-a12b:free",
-          "messages": [
-            { "role": "system", "content": projectContext },
+          messages: [
+            { role: "system", content: projectContext },
             ...messages,
             userMessage
           ]
         })
       });
 
+      if (!response.ok) throw new Error(`AI proxy error: ${response.status}`);
       const data = await response.json();
       const aiResponse = data.choices[0].message;
       setMessages(prev => [...prev, aiResponse]);

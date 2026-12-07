@@ -109,7 +109,7 @@ Pada bagian **Environment Variables** di halaman konfigurasi Vercel tersebut, ta
 | :--- | :--- | :--- |
 | `VITE_SUPABASE_URL` | `https://your-project-id.supabase.co` | URL Supabase Anda (dari Project Settings > API) |
 | `VITE_SUPABASE_ANON_KEY` | `eyJhbGciOiJIUzI1...` | Anon Key Supabase Anda (dari Project Settings > API) |
-| `VITE_OPENROUTER_API_KEY` | `sk-or-v1-f76b23...` | API Key dari OpenRouter untuk kebutuhan AI |
+| `OPENROUTER_API_KEY` | `sk-or-v1-...` (server-side only, NO `VITE_` prefix!) | API Key OpenRouter untuk endpoint serverless `/api/ai` |
 | `VITE_AI_MODEL` | `google/gemini-2.5-flash` | Model AI yang ingin digunakan (opsional, sesuaikan nilai) |
 
 > **PERINGATAN PENTING:**

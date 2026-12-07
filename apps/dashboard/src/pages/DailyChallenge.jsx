@@ -226,16 +226,6 @@ const DailyChallenge = () => {
   };
 
   const generateQuiz = async (materialsList) => {
-    const apiKey = import.meta.env.VITE_OPENROUTER_API_KEY;
-    const model = import.meta.env.VITE_AI_MODEL || "nvidia/nemotron-3-super-120b-a12b:free";
-
-    if (!apiKey) {
-      const fallback = generateFallbackQuestions(materialsList);
-      const shuffledFallback = shuffleQuestionOptions(fallback);
-      setQuestions(shuffledFallback);
-      return;
-    }
-
     try {
       const systemPrompt = `You are a helpful quiz generator for Harin Learning.
 Given a list of learning materials (titles and contents) studied by the student, generate exactly 10 multiple choice questions.
@@ -255,20 +245,20 @@ ${materialsList.map((m, i) => `${i+1}. Course: "${m.course_title}", Material: "$
 
 Generate 10 high-quality quiz questions in Indonesian language based on the studied materials.`;
 
-      const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      const response = await fetch("/api/ai", {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${apiKey}`,
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          "model": model,
-          "messages": [
-            { "role": "system", "content": systemPrompt },
-            { "role": "user", "content": userPrompt }
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: userPrompt }
           ]
         })
       });
+
+      if (!response.ok) throw new Error(`AI proxy error: ${response.status}`);
 
       const data = await response.json();
       const contentText = data.choices[0].message.content.trim();

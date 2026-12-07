@@ -1,8 +1,5 @@
 import { supabase } from './supabaseClient';
 
-const OPENROUTER_API_KEY = import.meta.env.VITE_OPENROUTER_API_KEY;
-const AI_MODEL = import.meta.env.VITE_AI_MODEL || "nvidia/nemotron-3-super-120b-a12b:free";
-
 export const courseService = {
   // --- AI Translation ---
   translateContent: async (title, content, targetLanguage) => {
@@ -26,20 +23,20 @@ export const courseService = {
     `;
 
     try {
-      const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      const response = await fetch("/api/ai", {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${OPENROUTER_API_KEY}`,
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          "model": AI_MODEL,
           "messages": [
             { "role": "system", "content": "You are a professional educational translator." },
             { "role": "user", "content": prompt }
           ]
         })
       });
+
+      if (!response.ok) throw new Error(`AI proxy error: ${response.status}`);
 
       const data = await response.json();
       const rawText = data.choices[0].message.content;
@@ -80,20 +77,20 @@ export const courseService = {
     `;
 
     try {
-      const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      const response = await fetch("/api/ai", {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${OPENROUTER_API_KEY}`,
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          "model": AI_MODEL,
           "messages": [
             { "role": "system", "content": "Kamu adalah asisten pengembang materi pembelajaran profesional." },
             { "role": "user", "content": prompt }
           ]
         })
       });
+
+      if (!response.ok) throw new Error(`AI proxy error: ${response.status}`);
 
       const data = await response.json();
       return data.choices[0].message.content;
